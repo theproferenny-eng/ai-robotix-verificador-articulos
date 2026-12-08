@@ -116,6 +116,20 @@ Across the 5 public papers (local run): **121 Verified · 0 Contradicted
 run gives 127 · 0 · 51 over 178 findings (its PDF text extraction
 differs slightly).
 
+## Documented failure case
+
+During development the system emitted false **Contradicted** verdicts
+that verification caught and fixed before delivery. In Cohen 2018 it
+compared the 812-person control cohort against "82", which was not a
+study figure but a sample identifier ("INDI 082"); in Mathys 2019 it
+compared the 48 individuals against a subgroup of 24, when the evidence
+itself states 24 + 24 = 48. The guards added in v4.3 — identifiers are
+never compared as figures, and subgroup parts are checked against the
+total before any contradiction is emitted — and both findings now verify
+as **Verified** with their evidence. A third case (Meigs 2008, v4)
+excluded durations from numeric comparisons and limited the second
+retrieval pass to confirming only, never contradicting.
+
 ## Kaggle notebook
 
 The full system also runs as a public Kaggle notebook that processes
